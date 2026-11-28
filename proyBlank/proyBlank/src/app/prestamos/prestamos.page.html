@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar class="barra-sistema">
+    <ion-title>Mis Préstamos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="salir()" aria-label="Cerrar sesión">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo-sistema">
+  <ion-refresher slot="fixed" (ionRefresh)="cargar($any($event))">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Usuario conectado -->
+  <div class="usuario">
+    <div class="nombre">{{ usuario?.user }}</div>
+    <div class="datos">
+      Usuario: {{ usuario?.username }}
+      @if (usuario?.cedula; as cedula) {
+        &nbsp;·&nbsp; CI: {{ cedula }}
+      }
+    </div>
+  </div>
+
+  @if (cargando()) {
+    <div class="ion-text-center ion-padding"><ion-spinner name="crescent"></ion-spinner></div>
+  } @else if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+    <div class="ion-text-center">
+      <ion-button class="btn-sistema" (click)="cargar()">Reintentar</ion-button>
+    </div>
+  } @else if (prestamos().length === 0) {
+    <p class="mensaje-vacio">No tiene préstamos registrados.</p>
+  } @else {
+    <p class="total">{{ prestamos().length }} préstamo(s) — toque uno para ver el detalle</p>
+
+    <ion-list lines="none" class="lista">
+      @for (p of prestamos(); track p.codp) {
+        <ion-item button detail="false" class="tarjeta" (click)="verPrestamo(p)">
+          <ion-icon name="book-outline" slot="start" class="icono-libro"></ion-icon>
+          <ion-label>
+            <h2 class="texto-azul">Préstamo Nro. {{ p.codp }}</h2>
+            <p>Fecha: {{ p.fecha }} · {{ tipo(p.tipopres) }}</p>
+            <p>Del {{ p.fini }} al {{ p.ffin }}</p>
+          </ion-label>
+          <div slot="end" class="estado">
+            @if (p.pendientes > 0) {
+              <ion-badge color="warning">{{ p.pendientes }} por devolver</ion-badge>
+            } @else {
+              <ion-badge color="success">Devuelto</ion-badge>
+            }
+            <ion-icon name="chevron-forward" class="flecha"></ion-icon>
+          </div>
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>

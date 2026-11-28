@@ -1,0 +1,35 @@
+.caja {
+  max-width: none;
+}
+
+.contenido {
+  padding: 4px 18px 8px;
+}
+
+.ayuda {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.libros {
+  border: 1px solid #c8c8c8;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+
+  h3 {
+    font-weight: bold;
+    font-size: 14px;
+    white-space: normal;
+  }
+  p {
+    font-size: 12px;
+  }
+}
+
+.icono-estado {
+  width: 24px;
+  height: 24px;
+}

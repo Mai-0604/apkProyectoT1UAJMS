@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar class="barra-sistema">
+    <ion-title>Préstamo Nro. {{ codp }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo-sistema ion-padding">
+  @if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+  } @else if (!prestamo()) {
+    <div class="ion-text-center ion-padding"><ion-spinner name="crescent"></ion-spinner></div>
+  } @else {
+    @let p = prestamo()!;
+    <div class="ventana caja">
+      <h2>Datos del Préstamo</h2>
+      <div class="ficha contenido">
+        <div class="fila"><span class="etiqueta">Nro. Préstamo</span><span class="valor">{{ p.codp }}</span></div>
+        <div class="fila"><span class="etiqueta">Fecha</span><span class="valor">{{ p.fecha }}</span></div>
+        <div class="fila"><span class="etiqueta">Fecha inicio</span><span class="valor">{{ p.fini }}</span></div>
+        <div class="fila"><span class="etiqueta">Fecha fin</span><span class="valor">{{ p.ffin }}</span></div>
+        <div class="fila"><span class="etiqueta">Tipo préstamo</span><span class="valor">{{ tipo(p.tipopres) }}</span></div>
+        <div class="fila"><span class="etiqueta">Estudiante</span><span class="valor">{{ p.estudiante }}</span></div>
+        <div class="fila"><span class="etiqueta">CI</span><span class="valor">{{ p.ci }}</span></div>
+        <div class="fila"><span class="etiqueta">Registrado por</span><span class="valor">{{ p.login }}</span></div>
+      </div>
+    </div>
+
+    <div class="titulo-detalle">DETALLE DE PRESTAMO</div>
+    <p class="ayuda">Toque un libro para ver sus datos</p>
+
+    <ion-list lines="full" class="libros">
+      @for (e of p.ejemplares; track e.codinv) {
+        <ion-item button detail="true" (click)="verLibro(e)">
+          <img
+            slot="start"
+            class="icono-estado"
+            [src]="e.estado === 1 ? 'assets/icon/prestado.svg' : 'assets/icon/devuelto.svg'"
+            [alt]="e.estado === 1 ? 'Prestado' : 'Devuelto'"
+          />
+          <ion-label>
+            <h3 class="texto-azul">{{ e.titulo }}</h3>
+            <p>Cod. Inv.: {{ e.codinv }} · {{ e.estado === 1 ? 'Prestado' : 'Devuelto' }}</p>
+          </ion-label>
+        </ion-item>
+      } @empty {
+        <p class="mensaje-vacio">El préstamo no tiene libros.</p>
+      }
+    </ion-list>
+  }
+</ion-content>

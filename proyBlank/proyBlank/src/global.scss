@@ -1,0 +1,133 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Estilos generales de la app. Siguen el estilo del front Angular del proyecto:
+ * fondo gris, ventanas con bordes redondeados y botones azules.
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Sin modo oscuro: la app usa siempre los colores claros del front */
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+
+:root {
+  --ion-font-family: Arial, sans-serif;
+}
+
+/* Barra superior (color de la cabecera del front) */
+ion-toolbar.barra-sistema {
+  --background: #8ab4f8;
+  --color: #1f2d3d;
+  --border-color: #555;
+}
+
+/* Fondo gris de las pantallas */
+ion-content.fondo-sistema {
+  --background: #f0f0f0;
+}
+
+/* Ventana con título separado por una línea (login y modales) */
+.ventana {
+  width: 100%;
+  max-width: 380px;
+  border: 1px solid #555;
+  border-radius: 14px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+
+  h2 {
+    margin: 0;
+    padding: 12px 18px;
+    border-bottom: 1px solid #555;
+    color: #333;
+    font-size: 15px;
+    font-weight: normal;
+  }
+}
+
+/* Botones azules (Aceptar, Cancelar, Cerrar...) */
+ion-button.btn-sistema {
+  --background: linear-gradient(to bottom, #4d90fe, #3079ed);
+  --background-activated: linear-gradient(to bottom, #4d90fe, #2566c7);
+  --background-hover: linear-gradient(to bottom, #4d90fe, #2566c7);
+  --color: #fff;
+  --border-radius: 4px;
+  --box-shadow: none;
+  border: 1px solid #3079ed;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: none;
+}
+ion-button.btn-sistema[disabled] {
+  --background: #90a4ae;
+  border-color: #90a4ae;
+}
+
+/* Tablas de datos de los modales: etiqueta + valor en una fila */
+.ficha {
+  margin: 0;
+  padding: 0;
+
+  .fila {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 14px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  .etiqueta {
+    width: 120px;
+    flex-shrink: 0;
+    color: #555;
+  }
+  .valor {
+    color: #222;
+    word-break: break-word;
+  }
+}
+
+/* Título de sección en mayúsculas espaciadas (DETALLE DE PRESTAMO) */
+.titulo-detalle {
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #333;
+  font-size: 13px;
+  margin: 18px 0 8px;
+}
+
+.texto-azul {
+  color: #005f9e;
+}
+
+.mensaje-vacio {
+  color: #777;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.mensaje-error {
+  color: #c62828;
+  text-align: center;
+  padding: 16px;
+}

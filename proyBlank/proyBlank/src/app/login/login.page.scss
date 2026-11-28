@@ -1,0 +1,61 @@
+.contenedor {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.logo {
+  width: 110px;
+  height: 110px;
+  margin-bottom: 18px;
+}
+
+form {
+  padding: 22px 24px;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  label {
+    width: 76px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 14px;
+    color: #333;
+  }
+
+  ion-input {
+    --background: #fff;
+    --border-color: #ccc;
+    --highlight-color-focused: #1565c0;
+    --padding-start: 8px;
+    min-height: 40px;
+    font-size: 14px;
+  }
+}
+
+.error {
+  color: #c62828;
+  font-size: 13px;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.acciones {
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+  margin-top: 8px;
+
+  ion-button {
+    flex: 1;
+    max-width: 130px;
+  }
+}

@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar class="barra-sistema">
+    <ion-title>Datos del Libro</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo-sistema ion-padding">
+  @if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+  } @else if (!libro()) {
+    <div class="ion-text-center ion-padding"><ion-spinner name="crescent"></ion-spinner></div>
+  } @else {
+    @let l = libro()!;
+    <div class="ventana caja">
+      <h2 class="titulo-libro">{{ l.titulo }}</h2>
+      <div class="ficha contenido">
+        <div class="fila"><span class="etiqueta">Autor(es)</span><span class="valor">{{ l.autores || '—' }}</span></div>
+        <div class="fila"><span class="etiqueta">Editorial</span><span class="valor">{{ l.editorial }}</span></div>
+        <div class="fila"><span class="etiqueta">Fecha publicación</span><span class="valor">{{ l.fecha || '—' }}</span></div>
+        <div class="fila"><span class="etiqueta">Área</span><span class="valor">{{ l.area }}</span></div>
+        <div class="fila"><span class="etiqueta">Tipo</span><span class="valor">{{ l.tipo || '—' }}</span></div>
+        <div class="fila"><span class="etiqueta">ISBN</span><span class="valor">{{ l.isbn || '—' }}</span></div>
+        <div class="fila"><span class="etiqueta">Edición</span><span class="valor">{{ l.edicion ?? '—' }}</span></div>
+        <div class="fila"><span class="etiqueta">Cod. Inventario</span><span class="valor">{{ l.codinv }}</span></div>
+        <div class="fila">
+          <span class="etiqueta">Estado</span>
+          <span class="valor" [class.prestado]="estado === 1" [class.devuelto]="estado !== 1">
+            {{ estado === 1 ? 'Prestado' : 'Devuelto' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ion-text-center ion-margin-top">
+      <ion-button class="btn-sistema" (click)="cerrar()">Aceptar</ion-button>
+    </div>
+  }
+</ion-content>

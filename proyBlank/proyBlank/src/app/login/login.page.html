@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar class="barra-sistema">
+    <ion-title>Biblioteca</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo-sistema">
+  <div class="contenedor">
+    <img src="assets/icon/logo.svg" alt="Logo" class="logo" />
+
+    <!-- 8.1 Pantalla de inicio del sistema -->
+    <div class="ventana">
+      <h2>Conexión al sistema</h2>
+
+      <form (ngSubmit)="ingresar()">
+        <div class="campo">
+          <label for="usuario">Usuario:</label>
+          <ion-input
+            id="usuario"
+            name="usuario"
+            type="text"
+            fill="outline"
+            maxlength="15"
+            autocomplete="username"
+            [(ngModel)]="usuario"
+          ></ion-input>
+        </div>
+
+        <div class="campo">
+          <label for="clave">Password:</label>
+          <ion-input
+            id="clave"
+            name="clave"
+            type="password"
+            fill="outline"
+            autocomplete="current-password"
+            [(ngModel)]="clave"
+            (keyup.enter)="ingresar()"
+          ></ion-input>
+        </div>
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+
+        <div class="acciones">
+          <ion-button type="submit" class="btn-sistema" [disabled]="cargando()">
+            @if (cargando()) {
+              <ion-spinner name="crescent"></ion-spinner>
+            } @else {
+              Aceptar
+            }
+          </ion-button>
+          <ion-button type="button" class="btn-sistema" [disabled]="cargando()" (click)="cancelar()">
+            Cancelar
+          </ion-button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ion-content>
